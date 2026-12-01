@@ -39,6 +39,10 @@ export interface Content extends EventInfo {
   rsvpUrl: string;
   followUrl: string;
   followLabel: string;
+  /** The class's short link to this site, shown on Attend for passing on by word or text. */
+  shortUrl: string;
+  /** Other places the show lives (its schedule, the class's sheets): listed under Links on Info. */
+  links: { text: string; note?: string; url: string }[];
   artist: string;
   builtBy: string;
   work: { kinds: string[]; projects: Project[] };
@@ -200,6 +204,15 @@ function whenWhere(c: Content): string {
 </div>`;
 }
 
+/** Info's short list of links out: one row each, the name and a note. */
+function links(c: Content): string {
+  if (!c.links.length) return '';
+  const rows = c.links
+    .map((l) => `<li>${out(l.url, `<span class="links__text">${esc(l.text)}</span>${l.note ? `<span class="links__note"><span class="vh">, </span>${esc(l.note)}</span>` : ''}<span class="links__arrow" aria-hidden="true">↗</span>`, 'links__a')}</li>`)
+    .join('');
+  return `\n<p class="cap ch__kicker" id="links-t">Links</p>\n<ul class="links" aria-labelledby="links-t">${rows}</ul>`;
+}
+
 function channelBody(c: Content, ch: Channel): string {
   switch (ch.id) {
     case 'info':
@@ -207,7 +220,7 @@ function channelBody(c: Content, ch: Channel): string {
 ${count('ch__count')}
 <p class="body">${esc(c.about)}</p>
 <div class="acts"><a class="btn btn--solid" href="#attend">${attendLabel(c)}</a>${c.mapUrl ? out(c.mapUrl, 'Open in maps', 'btn btn--line') : ''}</div>
-<p class="body body--dim">${esc(c.address)}</p>`;
+<p class="body body--dim">${esc(c.address)}</p>${links(c)}`;
     case 'attend':
       return `${c.rsvpUrl ? `${out(c.rsvpUrl, 'RSVP', 'btn btn--solid btn--big')}\n` : ''}<p class="body">${esc(c.dateLong)}, ${esc(c.time)}, in the ${esc(c.location)}. Put it in your calendar so it can’t slip by.</p>
 <div class="acts acts--stack">
@@ -215,7 +228,7 @@ ${out(googleCalendarUrl(c), 'Add to Google Calendar', `btn ${c.rsvpUrl ? 'btn--l
 <a class="btn btn--line" href="${ICS_FILE}">Add to Apple Calendar or Outlook</a>
 <button class="btn btn--line" type="button" data-share>Send it to a friend</button>
 </div>
-<p class="status" role="status" data-share-status></p>${c.followUrl ? `\n${out(c.followUrl, `${esc(c.followLabel)} the showcase`, 'lk')}` : ''}`;
+<p class="status" role="status" data-share-status></p>${c.shortUrl ? `\n<p class="body body--dim">Short link: <span class="short">${esc(c.shortUrl.replace(/^https?:\/\//, ''))}</span></p>` : ''}${c.followUrl ? `\n${out(c.followUrl, esc(c.followLabel), 'lk')}` : ''}`;
     case 'work': {
       const projects = c.work.projects
         .map((p) => `<li>${p.url ? out(p.url, esc(p.title), 'projects__title') : `<span class="projects__title">${esc(p.title)}</span>`}${p.by ? `<span class="projects__by">${esc(p.by)}</span>` : ''}</li>`)
@@ -261,7 +274,7 @@ function titleCard(c: Content, widths: Widths): string {
 export function renderCase(c: Content, s: Scene, widths: Widths): string {
   return `<header class="bar">
 <p class="bar__name">C3 Showcase</p>
-${c.followUrl ? `${out(c.followUrl, esc(c.followLabel), 'bar__cta bar__follow')}` : ''}<a class="bar__cta" href="#attend">${attendLabel(c)}</a>
+<a class="bar__cta" href="#attend">${attendLabel(c)}</a>
 </header>
 <main class="case" id="case" data-state="sealed" data-view="hub" data-channel="${c.channels[0]!.id}" data-shown="${c.channels[0]!.id}">
 <script>/* Before first paint: open on a channel from the URL, or open if this visit already opened the case. */(function(m){var h=location.hash.slice(1);var ids=${JSON.stringify(c.channels.map((ch) => ch.id))};try{if(sessionStorage.getItem('c3.open')==='1')m.dataset.state='open';}catch(e){}if(ids.indexOf(h)>=0){m.dataset.state='open';m.dataset.view='channel';m.dataset.channel=m.dataset.shown=h;}})(document.currentScript.parentNode);</script>

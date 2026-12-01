@@ -16,7 +16,8 @@ Everything waiting on Ethan or the artist, in one place.
 | 32 | **Check the address** the calendar and map links use: Owen Arts Center, 6101 Bishop Blvd, Dallas, TX 75205 (`address`, `mapUrl`). It's SMU's listed address for the building the Grand Atrium is in. | Launch | That address |
 | 33 | **The about line** (`about`): "…a semester of work on show: games, apps, music and interactive art. Come and play with it." And the four kinds listed on Work (`work.kinds`). Right for this class? | Launch | As written |
 | 22 | **The class's projects** (`work.projects`: a list of `{ title, by, url }`). They show on Work once there are some. | Before the show | The four kinds of work only |
-| 5 | **Follow link:** which platform, and the URL (`followUrl`). | Any time | Not shown |
+| 35 | **The setup and teardown sheet** is now linked on Info, so anyone who opens the site can open it, and it lists the class's names and duties. Keep it there, or keep it to Canvas? | Any time | Linked, marked "For the class" |
+| 36 | **Her poster on Google Drive** (the class's "Poster" link) is in its owner's Drive trash, which empties itself after 30 days, so it isn't linked. The site serves the same poster itself (Download the poster, on Poster). If it's restored and you want it linked too, add it to `links`. | Any time | Not linked |
 | 34 | **The X-ray** stayed (it was her idea) as a hover or press-and-hold on her poster, with no channel of its own. If it's not wanted either, say so and it comes out. | Any time | Kept |
 
 ## Open: ask her (on hold: Ethan will ask when he's ready)
@@ -31,6 +32,8 @@ Sessions add to this list but don't wait on it; until she answers, the "Until th
 | 10 | For more character motion: separate layers for her head, hair, hands and dress (her wings already move; we cut them from her painting). | Later | Wings only |
 
 ## Decided
+
+- **2026-12-01 (built): the class's links** (from the course page Ethan shared). Info has a short "Links" list: the draft schedule and the setup and teardown sheet (`links` in `site.json`). Attend has Instagram (`followUrl`: @c3atsmu, answering #5) and the class's short link, tiny.cc/c3showcasefall2026 (`shortUrl`; it redirects here), for passing on. The top bar stays one button: the follow button it used to grow was taken out. Sharing still sends the github.io address, so link previews don't depend on the redirect. The Drive poster isn't linked (#36). The empty "Link copied" line on Attend no longer holds a blank line open.
 
 - **2026-11-17 (built):** the blank area under the phone channels (Ethan's screenshot, Brave on iPhone). Cause: `body { min-height: 100vh }`. On iPhone 100vh is the screen with the toolbars hidden, while the case is sized to the screen with them showing (100svh), so the page ran a toolbar's height past the case. Body now uses 100svh. The earlier door change (doors leave the page once open, `contain: paint`) stays as a safeguard.
 

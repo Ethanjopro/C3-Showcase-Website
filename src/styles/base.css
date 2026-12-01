@@ -270,9 +270,13 @@ html[data-event='now'] .count .dot {
 
 /* Said after an action ("Link copied"). Its line is kept, so nothing jumps. */
 .status {
-  min-height: 1.4em;
   font-size: 16px;
   line-height: 1.4;
+}
+
+/* Nothing to say yet: take no room. It only fills after a tap, so nothing shifts on its own. */
+.status:empty {
+  display: none;
 }
 
 /* Scanlines over a camera's feed */
