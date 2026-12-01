@@ -71,8 +71,22 @@ describe('markup', () => {
   it('hides links whose URL is empty', () => {
     expect(html).toContain('Open in maps');
     expect(renderCase({ ...c, mapUrl: '' }, s, W)).not.toContain('Open in maps');
-    expect(html).not.toContain('bar__follow');
-    expect(renderCase({ ...c, followUrl: 'https://example.com/f' }, s, W)).toContain('bar__follow');
+    const bare = renderCase({ ...c, followUrl: '', shortUrl: '', links: [] }, s, W);
+    expect(bare).not.toContain('instagram.com');
+    expect(bare).not.toContain('Short link');
+    expect(bare).not.toContain('class="links"');
+  });
+
+  it('puts the show\'s links where they belong, and keeps the top bar to one button', () => {
+    const section = (id: string) => html.slice(html.indexOf(`id="ch-${id}"`), html.indexOf('</section>', html.indexOf(`id="ch-${id}"`)));
+    const info = section('info');
+    for (const l of c.links) expect(info).toContain(`href="${l.url}"`);
+    expect(text(info).replace(/\s+/g, ' ')).toMatch(/Schedule ?, ?Draft/);
+    const attend = section('attend');
+    expect(attend).toContain('href="https://www.instagram.com/c3atsmu/"');
+    expect(attend).toContain('<span class="short">tiny.cc/c3showcasefall2026</span>');
+    const bar = html.slice(0, html.indexOf('</header>'));
+    expect(bar.match(/<a /g)).toHaveLength(1);
   });
 
   it('opens outside links in a new tab without handing over the page', () => {

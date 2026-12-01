@@ -268,11 +268,17 @@ html[data-event='now'] .count .dot {
   }
 }
 
-/* Said after an action ("Link copied"). Its line is kept, so nothing jumps. */
+/* Said after an action ("Link copied"). */
 .status {
-  min-height: 1.4em;
   font-size: 16px;
   line-height: 1.4;
+}
+
+/* Nothing to say yet: no height and no gap, so no blank line. It stays in the page (not
+   display:none), so screen readers still hear it when it fills. It only fills after a tap,
+   so nothing shifts on its own. */
+.ch__body > .status:empty {
+  margin-top: 0;
 }
 
 /* Scanlines over a camera's feed */

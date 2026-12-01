@@ -159,6 +159,65 @@
   text-transform: uppercase;
 }
 
+/* Info: the show's other places (its schedule, the class's sheets), one quiet row each */
+.ch__kicker + .links {
+  margin-top: 8px;
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--drule);
+}
+
+.links li {
+  border-top: 1px solid var(--drule);
+}
+
+.links__a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 48px;
+  padding: 13px 0 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.links__text {
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.links__a:hover .links__text {
+  text-decoration-thickness: 2px;
+}
+
+.links__note {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dmute);
+}
+
+.links__arrow {
+  color: var(--dmute);
+}
+
+/* Attend: the class's short link, kept whole so it can be read out or typed */
+.short {
+  color: var(--dtext);
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: all;
+}
+
 .projects li {
   display: flex;
   flex-direction: column;

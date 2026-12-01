@@ -1,5 +1,5 @@
 {
-  "$comment": "Every word a visitor reads. Edit, then rebuild. 'start' and 'end' drive the countdown and both calendar links (keep the UTC offset: -06:00 is Dallas in December). Empty URLs hide their links: set rsvpUrl and an RSVP button appears on the Attend channel and in the top bar. While 'artist' is \"0.0.0\" (her placeholder) the poster credit is left off. 'work.projects' is a list of { title, by, url }; it shows on The work once it has entries.",
+  "$comment": "Every word a visitor reads. Edit, then rebuild. 'start' and 'end' drive the countdown and both calendar links (keep the UTC offset: -06:00 is Dallas in December). Empty URLs hide their links: set rsvpUrl and an RSVP button appears on the Attend channel and in the top bar. followUrl (Instagram) and shortUrl (the class's tiny.cc link) show on Attend; 'links' is a list of { text, note, url } shown under Links on Info. While 'artist' is \"0.0.0\" (her placeholder) the poster credit is left off. 'work.projects' is a list of { title, by, url }; it shows on The work once it has entries.",
   "title": "C3 Showcase",
   "pageTitle": "C3 Showcase · Dec 3, 2026 · SMU Meadows",
   "tagline": "The Creative Computing class showcase",
@@ -18,8 +18,13 @@
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Owen+Arts+Center%2C+6101+Bishop+Blvd%2C+Dallas%2C+TX+75205",
   "about": "The Creative Computing class puts a semester of work on show: games, apps, music and interactive art. Come and play with it.",
   "rsvpUrl": "",
-  "followUrl": "",
-  "followLabel": "Follow",
+  "followUrl": "https://www.instagram.com/c3atsmu/",
+  "followLabel": "Follow @c3atsmu on Instagram",
+  "shortUrl": "https://tiny.cc/c3showcasefall2026",
+  "links": [
+    { "text": "Schedule", "note": "Draft", "url": "https://docs.google.com/spreadsheets/d/14nZ62bYEl1tsO-IJ0kcufY9UHJpc5OK9c0QeRKuoasc/edit?usp=sharing" },
+    { "text": "Setup and teardown", "note": "For the class", "url": "https://docs.google.com/spreadsheets/d/10W5ONSX9Hd6E-mKbinAgrBqiJrWfk1QDs8SZF5GdubY/edit?usp=sharing" }
+  ],
   "artist": "0.0.0",
   "builtBy": "The Creative Computing class",
   "work": {
